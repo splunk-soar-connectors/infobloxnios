@@ -33,7 +33,9 @@ class TestConnectivityAction(BaseAction):
         :return: tuple: (status, response) - Status code and API response
         """
         # Querying endpoint to check connection to device
-        return self._connector.utils.make_rest_call(consts.TEST_SCHEMA_ENDPOINT, self._action_result, method="get", timeout=30)
+        return self._connector.utils.make_rest_call(
+            consts.TEST_SCHEMA_ENDPOINT, self._action_result, method="get", timeout=30
+        )
 
     def __handle_response(self, response):
         """Handle the API response for test connectivity.

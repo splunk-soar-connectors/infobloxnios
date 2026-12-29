@@ -196,7 +196,12 @@ def display_search_rpz_rule(provides, all_app_runs, context):
                 # Process each field in the rule
                 for field in display_fields:
                     value = rule.get(field)
-                    field_info = {"field_name": field, "raw_value": value, "display_value": "", "field_type": "text"}
+                    field_info = {
+                        "field_name": field,
+                        "raw_value": value,
+                        "display_value": "",
+                        "field_type": "text",
+                    }
 
                     # Set display value and type based on value type
                     if isinstance(value, bool):
@@ -230,12 +235,16 @@ def display_search_rpz_rule(provides, all_app_runs, context):
                             if len(items) <= 2:
                                 field_info["display_value"] = f"Attrs: {'; '.join(items)}"
                             else:
-                                field_info["display_value"] = f"Attrs: {'; '.join(items[:2])}... (+{len(items) - 2})"
+                                field_info["display_value"] = (
+                                    f"Attrs: {'; '.join(items[:2])}... (+{len(items) - 2})"
+                                )
                         elif len(value) == 0:
                             field_info["display_value"] = "-"
                         elif len(value) == 1:
                             key, val = next(iter(value.items()))
-                            field_info["display_value"] = f"{key}: {str(val)[:30]}{'...' if len(str(val)) > 30 else ''}"
+                            field_info["display_value"] = (
+                                f"{key}: {str(val)[:30]}{'...' if len(str(val)) > 30 else ''}"
+                            )
                         else:
                             field_info["display_value"] = f"Object ({len(value)} keys)"
                         try:
@@ -252,7 +261,9 @@ def display_search_rpz_rule(provides, all_app_runs, context):
                             if isinstance(first_item, dict):
                                 field_info["display_value"] = f"Array [1 object]"
                             else:
-                                field_info["display_value"] = f"Array [1]: {str(first_item)[:20]}{'...' if len(str(first_item)) > 20 else ''}"
+                                field_info["display_value"] = (
+                                    f"Array [1]: {str(first_item)[:20]}{'...' if len(str(first_item)) > 20 else ''}"
+                                )
                         else:
                             first_item = value[0]
                             if isinstance(first_item, dict):

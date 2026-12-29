@@ -35,7 +35,9 @@ class DhcpLeaseLookupAction(BaseAction):
         ip_address = self._param.get("ip_address")
         if ip_address:
             if not self._connector.validator.validate_ip_address(ip_address):
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid IP address format: {ip_address}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Invalid IP address format: {ip_address}"
+                )
 
         # Validate MAC address format if provided
         hardware = self._param.get("hardware")
@@ -47,12 +49,20 @@ class DhcpLeaseLookupAction(BaseAction):
                 r"^([0-9A-Fa-f]{12})$",  # xxxxxxxxxxxx
             ]
             is_valid_mac = any(re.match(pattern, hardware) for pattern in mac_patterns)
-            if not is_valid_mac and not hardware.startswith("~"):  # Allow regex patterns starting with ~
-                self._connector.debug_print(f"MAC address '{hardware}' may not be in standard format, but allowing as regex search is supported")
+            if not is_valid_mac and not hardware.startswith(
+                "~"
+            ):  # Allow regex patterns starting with ~
+                self._connector.debug_print(
+                    f"MAC address '{hardware}' may not be in standard format, but allowing as regex search is supported"
+                )
 
         # Validate protocol parameter
         protocol = self._param.get("protocol")
-        if protocol and protocol not in [consts.PROTOCOL_BOTH, consts.PROTOCOL_IPV4, consts.PROTOCOL_IPV6]:
+        if protocol and protocol not in [
+            consts.PROTOCOL_BOTH,
+            consts.PROTOCOL_IPV4,
+            consts.PROTOCOL_IPV6,
+        ]:
             return self._action_result.set_status(
                 phantom.APP_ERROR,
                 f"Invalid protocol value. Must be one of: {consts.PROTOCOL_BOTH}, {consts.PROTOCOL_IPV4}, {consts.PROTOCOL_IPV6}",
@@ -137,11 +147,16 @@ class DhcpLeaseLookupAction(BaseAction):
         # Get limit parameter (validation already done in _validate_params)
         limit = self._param.get("limit")
 
-        self._connector.debug_print(f"Making paginated API call to {consts.DHCP_LEASE_ENDPOINT} with params: {params}, limit: {limit}")
+        self._connector.debug_print(
+            f"Making paginated API call to {consts.DHCP_LEASE_ENDPOINT} with params: {params}, limit: {limit}"
+        )
 
         # Make the paginated API call
         return self._connector.utils.make_paginated_rest_call(
-            endpoint=consts.DHCP_LEASE_ENDPOINT, action_result=self._action_result, params=params, limit=limit
+            endpoint=consts.DHCP_LEASE_ENDPOINT,
+            action_result=self._action_result,
+            params=params,
+            limit=limit,
         )
 
     def __process_response_data(self, results):
@@ -174,7 +189,15 @@ class DhcpLeaseLookupAction(BaseAction):
                     processed_result[field] = bool(processed_result.get(field, False))
 
             # Ensure string fields are properly handled
-            string_fields = ["hardware", "client_hostname", "fingerprint", "protocol", "network", "uid", "variable"]
+            string_fields = [
+                "hardware",
+                "client_hostname",
+                "fingerprint",
+                "protocol",
+                "network",
+                "uid",
+                "variable",
+            ]
             for field in string_fields:
                 if field in processed_result and processed_result[field] is None:
                     processed_result[field] = ""
@@ -194,7 +217,10 @@ class DhcpLeaseLookupAction(BaseAction):
             int: phantom.APP_SUCCESS on successful processing, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, list):
-            return self._action_result.set_status(phantom.APP_ERROR, f"Unexpected response format. Expected list, got {type(response)}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                f"Unexpected response format. Expected list, got {type(response)}",
+            )
 
         total_count = len(response)
         self._connector.debug_print(f"Processing {total_count} DHCP lease records")
@@ -237,7 +263,10 @@ class DhcpLeaseLookupAction(BaseAction):
         if username:
             applied_filters.append(f"Username: {username}")
 
-        summary = {"total_lease_records": total_count, "filters_applied": "; ".join(applied_filters) if applied_filters else "None"}
+        summary = {
+            "total_lease_records": total_count,
+            "filters_applied": "; ".join(applied_filters) if applied_filters else "None",
+        }
 
         self._action_result.update_summary(summary)
         message = consts.DHCP_LEASE_SUCCESS_MESSAGE.format(total_count)

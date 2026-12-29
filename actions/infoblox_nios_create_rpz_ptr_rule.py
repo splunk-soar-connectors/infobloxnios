@@ -45,7 +45,8 @@ class CreateRpzPTRRuleAction(BaseAction):
         # Check that at least one of name, ipv4_address or ipv6_address is provided
         if not name and not ipv4_address and not ipv6_address:
             return self._action_result.set_status(
-                phantom.APP_ERROR, "At least one of 'name', 'ipv4_address', or 'ipv6_address' must be provided"
+                phantom.APP_ERROR,
+                "At least one of 'name', 'ipv4_address', or 'ipv6_address' must be provided",
             )
 
         # Check that both IP addresses are not provided
@@ -59,7 +60,9 @@ class CreateRpzPTRRuleAction(BaseAction):
                 json.loads(additional_params_str)
             except Exception as e:
                 error_msg = self._connector.utils.get_error_message_from_exception(e)
-                return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -116,7 +119,9 @@ class CreateRpzPTRRuleAction(BaseAction):
         self._connector.debug_print(f"Request data: {data}")
 
         # Make the API call
-        return self._connector.utils.make_rest_call(endpoint, self._action_result, data=data, method="post", timeout=30)
+        return self._connector.utils.make_rest_call(
+            endpoint, self._action_result, data=data, method="post", timeout=30
+        )
 
     def __handle_response(self, response):
         """Handle the API response for create RPZ PTR rule.
@@ -175,7 +180,9 @@ class CreateRpzPTRRuleAction(BaseAction):
                 elif response.get("Error", {}).get("text"):
                     error_msg = response.get("Error", {}).get("text")
 
-            return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_CREATE_RPZ_PTR_RULE}: {error_msg}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"{consts.ERROR_CREATE_RPZ_PTR_RULE}: {error_msg}"
+            )
 
         # Step 4: Handle the response
         return self.__handle_response(response)

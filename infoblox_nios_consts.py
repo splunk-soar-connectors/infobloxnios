@@ -32,10 +32,14 @@ TEST_CONN_FAILED = "Connectivity test failed"
 ERROR_API_UNSUPPORTED_METHOD = "Unsupported method {method}"
 EXCEPTION_OCCURRED = "Exception occurred"
 UNKNOWN_ERROR_MSG = "Unknown error occurred."
-ERROR_REQUIRED_SUBSTITUTE_NAME = "Substitute name is required when rule type is 'Substitute (domain name)'"
+ERROR_REQUIRED_SUBSTITUTE_NAME = (
+    "Substitute name is required when rule type is 'Substitute (domain name)'"
+)
 ERROR_COMMENT_LENGTH_EXCEEDED = "Comment length cannot exceed 256 characters"
 ERROR_JSON_PARSE = "Failed to parse JSON for additional parameters"
-ERROR_INVALID_OBJECT_TYPE = "Invalid object type. Supported types: 'Domain Name', 'IP address', 'Client IP Address'"
+ERROR_INVALID_OBJECT_TYPE = (
+    "Invalid object type. Supported types: 'Domain Name', 'IP address', 'Client IP Address'"
+)
 ERROR_INVALID_ENUM_PARAM = "Invalid value for parameter '{key}'. Valid values are: {valid_values}"
 ERROR_NAME_FORMAT = "Failed to format name parameter with RP zone"
 ERROR_CREATE_RPZ_CNAME_RULE = "Error occurred while creating RPZ CNAME rule"
@@ -57,7 +61,9 @@ ERROR_HOST_RECORD_MISSING_IP = "At least one IPv4 or IPv6 address must be provid
 ERROR_HOST_RECORD_INVALID_IPV4 = "Invalid IPv4 address format: {ipv4}"
 ERROR_HOST_RECORD_INVALID_IPV6 = "Invalid IPv6 address format: {ipv6}"
 ERROR_HOST_RECORD_INVALID_MAC = "Invalid MAC address format: {mac}"
-ERROR_HOST_RECORD_INVALID_EXTATTRS = "Invalid Extended Attributes format. Use key=value format separated by commas"
+ERROR_HOST_RECORD_INVALID_EXTATTRS = (
+    "Invalid Extended Attributes format. Use key=value format separated by commas"
+)
 ERROR_DELETE_RPZ_RULE = "Error deleting RPZ Rule"
 ERROR_DELETE_RPZ = "Error deleting Response Policy Zone"
 CREATE_RPZ_ERROR_MESSAGE = "Error creating Response Policy Zone"
@@ -94,22 +100,32 @@ CREATE_RPZ_ENDPOINT = "/zone_rp"
 RPZ_ENDPOINT = "/zone_rp"
 
 # Return fields parameter for API calls
-RETURN_FIELDS_PARAM_IP = "_return_fields=canonical,comment,disable,extattrs,name,rp_zone,ttl,use_ttl,view,zone,is_ipv4"
-RETURN_FIELDS_PARAM = "_return_fields=canonical,comment,disable,extattrs,name,rp_zone,ttl,use_ttl,view,zone"
-RETURN_FIELDS_PARAM_RPZ_TXT = "_return_fields=comment,disable,extattrs,name,rp_zone,text,ttl,use_ttl,view,zone"
+RETURN_FIELDS_PARAM_IP = (
+    "_return_fields=canonical,comment,disable,extattrs,name,rp_zone,ttl,use_ttl,view,zone,is_ipv4"
+)
+RETURN_FIELDS_PARAM = (
+    "_return_fields=canonical,comment,disable,extattrs,name,rp_zone,ttl,use_ttl,view,zone"
+)
+RETURN_FIELDS_PARAM_RPZ_TXT = (
+    "_return_fields=comment,disable,extattrs,name,rp_zone,text,ttl,use_ttl,view,zone"
+)
 RETURN_FIELDS_PARAM_RPZ_PTR = "_return_fields=comment,disable,extattrs,ipv4addr,ipv6addr,name,ptrdname,rp_zone,ttl,use_ttl,view,zone"
 RETURN_FIELDS_PARAM_RPZ_MX = "_return_fields=comment,disable,extattrs,mail_exchanger,name,preference,rp_zone,ttl,use_ttl,view,zone"
-RETURN_FIELDS_PARAM_RPZ_A = "_return_fields=comment,disable,extattrs,ipv4addr,name,rp_zone,ttl,use_ttl,view,zone"
-RETURN_FIELDS_PARAM_PRZ_AAAA = "_return_fields=comment,disable,extattrs,ipv6addr,name,rp_zone,ttl,use_ttl,view,zone"
+RETURN_FIELDS_PARAM_RPZ_A = (
+    "_return_fields=comment,disable,extattrs,ipv4addr,name,rp_zone,ttl,use_ttl,view,zone"
+)
+RETURN_FIELDS_PARAM_PRZ_AAAA = (
+    "_return_fields=comment,disable,extattrs,ipv6addr,name,rp_zone,ttl,use_ttl,view,zone"
+)
 IPV4_RETURN_FIELDS = "comment,conflict_types,dhcp_client_identifier,discover_now_status,discovered_data,extattrs,fingerprint,ip_address,is_conflict,is_invalid_mac,lease_state,mac_address,ms_ad_user_data,names,network,network_view,objects,reserved_port,status,types,usage,username"
 IPV6_RETURN_FIELDS = "comment,conflict_types,discover_now_status,discovered_data,extattrs,fingerprint,ip_address,is_conflict,lease_state,ms_ad_user_data,names,network,network_view,objects,reserved_port,status,types,usage,duid"
-CREATE_RPZ_NAPTR_RULE_RETURN_FIELDS = (
-    "comment,disable,extattrs,flags,last_queried,name,order,preference,regexp,replacement,rp_zone,services,ttl,use_ttl,view,zone"
-)
+CREATE_RPZ_NAPTR_RULE_RETURN_FIELDS = "comment,disable,extattrs,flags,last_queried,name,order,preference,regexp,replacement,rp_zone,services,ttl,use_ttl,view,zone"
 DHCP_LEASE_RETURN_FIELDS = "address,billing_class,binding_state,client_hostname,cltt,discovered_data,ends,fingerprint,hardware,ipv6_duid,ipv6_iaid,ipv6_preferred_lifetime,ipv6_prefix_bits,is_invalid_mac,ms_ad_user_data,network,network_view,never_ends,never_starts,next_binding_state,on_commit,on_expiry,on_release,option,protocol,remote_id,served_by,server_host_name,starts,tsfp,tstp,uid,username,variable"
 LIST_HOST_INFO_RETURN_FIELDS = "aliases,allow_telnet,cli_credentials,cloud_info,comment,configure_for_dns,creation_time,ddns_protected,device_description,device_location,device_type,device_vendor,disable,disable_discovery,dns_aliases,dns_name,extattrs,ipv4addrs,ipv6addrs,last_queried,ms_ad_user_data,name,network_view,rrset_order,snmp3_credential,snmp_credential,ttl,use_cli_credentials,use_dns_ea_inheritance,use_snmp3_credential,use_snmp_credential,use_ttl,view,zone"
 LIST_NETWORK_INFO_RETURN_FIELDS = "authority,bootfile,bootserver,cloud_info,comment,conflict_count,ddns_domainname,ddns_generate_hostname,ddns_server_always_updates,ddns_ttl,ddns_update_fixed_addresses,ddns_use_option81,deny_bootp,dhcp_utilization,dhcp_utilization_status,disable,discover_now_status,discovered_bgp_as,discovered_bridge_domain,discovered_tenant,discovered_vlan_id,discovered_vlan_name,discovered_vrf_description,discovered_vrf_name,discovered_vrf_rd,discovery_basic_poll_settings,discovery_blackout_setting,discovery_engine_type,dynamic_hosts,email_list,enable_ddns,enable_dhcp_thresholds,enable_discovery,enable_email_warnings,enable_ifmap_publishing,enable_pxe_lease_time,enable_snmp_warnings,endpoint_sources,extattrs,high_water_mark,high_water_mark_reset,ignore_dhcp_option_list_request,ignore_id,ignore_mac_addresses,ipam_email_addresses,ipam_threshold_settings,ipam_trap_settings,ipv4addr,last_rir_registration_update_sent,last_rir_registration_update_status,lease_scavenge_time,logic_filter_rules,low_water_mark,low_water_mark_reset,members,mgm_private,mgm_private_overridable,ms_ad_user_data,netmask,network,network_container,network_view,nextserver,options,port_control_blackout_setting,pxe_lease_time,recycle_leases,rir,rir_organization,rir_registration_status,same_port_control_discovery_blackout,static_hosts,subscribe_settings,total_hosts,unmanaged,unmanaged_count,update_dns_on_lease_renewal,utilization"
-CREATE_RPZ_SRV_RULE_RETURN_FIELDS = "comment,disable,extattrs,name,port,priority,rp_zone,target,ttl,use_ttl,view,weight,zone"
+CREATE_RPZ_SRV_RULE_RETURN_FIELDS = (
+    "comment,disable,extattrs,name,port,priority,rp_zone,target,ttl,use_ttl,view,weight,zone"
+)
 HOST_RECORD_RETURN_FIELDS = "aliases,allow_telnet,cli_credentials,cloud_info,comment,configure_for_dns,creation_time,ddns_protected,device_description,device_location,device_type,device_vendor,disable,disable_discovery,dns_aliases,dns_name,extattrs,ipv4addrs,ipv6addrs,comment,last_queried,ms_ad_user_data,name,network_view,rrset_order,snmp3_credential,snmp_credential,ttl,use_cli_credentials,use_dns_ea_inheritance,use_snmp3_credential,use_snmp_credential,use_ttl,view,zone"
 RPZ_RETURN_FIELDS = (
     "address,comment,disable,display_domain,dns_soa_email,extattrs,external_primaries,"
@@ -154,10 +170,16 @@ DHCP_LEASE_SUCCESS_MESSAGE = "Successfully retrieved {0} DHCP lease record(s)"
 IP_LOOKUP_SUCCESS_MESSAGE = "Successfully retrieved {0} IP record(s)"
 LIST_HOST_INFO_SUCCESS_MESSAGE = "Successfully retrieved {count} host record(s)"
 LIST_NETWORK_INFO_SUCCESS_MESSAGE = "Successfully retrieved {count} network record(s)"
-CREATE_HOST_RECORD_SUCCESS_MESSAGE = "Successfully created Host Record. Reference ID: {reference_id}"
+CREATE_HOST_RECORD_SUCCESS_MESSAGE = (
+    "Successfully created Host Record. Reference ID: {reference_id}"
+)
 DELETE_RPZ_RULE_SUCCESS_MESSAGE = "Successfully deleted RPZ Rule. Reference ID: {reference_id}"
-DELETE_RPZ_SUCCESS_MESSAGE = "Successfully deleted Response Policy Zone. Reference ID: {reference_id}"
-CREATE_RPZ_SUCCESS_MESSAGE = "Successfully created Response Policy Zone. Reference ID: {reference_id}"
+DELETE_RPZ_SUCCESS_MESSAGE = (
+    "Successfully deleted Response Policy Zone. Reference ID: {reference_id}"
+)
+CREATE_RPZ_SUCCESS_MESSAGE = (
+    "Successfully created Response Policy Zone. Reference ID: {reference_id}"
+)
 SEARCH_RPZ_RULE_SUCCESS_MESSAGE = "Successfully retrieved {count} RPZ rule(s)"
 GET_RPZ_SUCCESS_MESSAGE = "Successfully retrieved {count} response policy zone(s)"
 

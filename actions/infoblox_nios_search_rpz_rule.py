@@ -45,7 +45,9 @@ class SearchRPZRuleAction(BaseAction):
         self._connector.save_progress(consts.SEARCH_RPZ_RULE_START_MESSAGE)
         rule_name = self._param.get("rule_name", "")
         if rule_name:
-            self._connector.save_progress(consts.SEARCH_RPZ_RULE_PROGRESS_MESSAGE.format(name=rule_name))
+            self._connector.save_progress(
+                consts.SEARCH_RPZ_RULE_PROGRESS_MESSAGE.format(name=rule_name)
+            )
         else:
             self._connector.save_progress("Searching for RPZ Rules")
 
@@ -109,7 +111,9 @@ class SearchRPZRuleAction(BaseAction):
         """
         # Check if response is empty
         if not isinstance(response, list):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON array")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON array"
+            )
 
         # Add each rule to the action result
         for rule in response:
@@ -127,7 +131,9 @@ class SearchRPZRuleAction(BaseAction):
         summary = self._action_result.update_summary({})
         summary["total_rules_found"] = len(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.SEARCH_RPZ_RULE_SUCCESS_MESSAGE.format(count=len(response)))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.SEARCH_RPZ_RULE_SUCCESS_MESSAGE.format(count=len(response))
+        )
 
     def execute(self):
         """Execute the search RPZ rule action.
@@ -157,11 +163,17 @@ class SearchRPZRuleAction(BaseAction):
         # Step 4: Use make_paginated_rest_call to fetch RPZ rules with pagination
         limit = self._param.get("limit", consts.DEFAULT_MAX_RESULTS)
         ret_val, response = self._connector.utils.make_paginated_rest_call(
-            endpoint=endpoint, action_result=self._action_result, params=params, method="get", limit=limit
+            endpoint=endpoint,
+            action_result=self._action_result,
+            params=params,
+            method="get",
+            limit=limit,
         )
 
         if phantom.is_fail(ret_val):
-            error_message = self._action_result.get_message() or consts.SEARCH_RPZ_RULE_ERROR_MESSAGE
+            error_message = (
+                self._action_result.get_message() or consts.SEARCH_RPZ_RULE_ERROR_MESSAGE
+            )
             self._connector.save_progress(error_message)
             return ret_val
 

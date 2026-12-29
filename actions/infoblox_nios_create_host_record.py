@@ -63,18 +63,24 @@ class CreateHostRecordAction(BaseAction):
                     ipv4 = item["ipv4addr"]
                     # Use existing validator instead of regex pattern
                     if not validator.validate_ip_address(ipv4):
-                        return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_IPV4.format(ipv4=ipv4)
+                        return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_IPV4.format(
+                            ipv4=ipv4
+                        )
 
                     # Validate MAC address if provided
                     if "mac" in item:
                         mac = item["mac"]
                         mac_pattern = r"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$"
                         if not re.match(mac_pattern, mac):
-                            return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_MAC.format(mac=mac)
+                            return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_MAC.format(
+                                mac=mac
+                            )
 
                 self._ipv4_list = ipv4_list
             except json.JSONDecodeError:
-                return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_JSON.format(field="IPv4 Addresses")
+                return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_JSON.format(
+                    field="IPv4 Addresses"
+                )
         else:
             self._ipv4_list = []
 
@@ -92,11 +98,15 @@ class CreateHostRecordAction(BaseAction):
                     # Validate IPv6 format using existing validator
                     ipv6 = item["ipv6addr"]
                     if not validator.validate_ip_address(ipv6):
-                        return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_IPV6.format(ipv6=ipv6)
+                        return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_IPV6.format(
+                            ipv6=ipv6
+                        )
 
                 self._ipv6_list = ipv6_list
             except json.JSONDecodeError:
-                return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_JSON.format(field="IPv6 Addresses")
+                return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_JSON.format(
+                    field="IPv6 Addresses"
+                )
         else:
             self._ipv6_list = []
 
@@ -123,7 +133,9 @@ class CreateHostRecordAction(BaseAction):
             try:
                 self._additional_params = json.loads(additional_params)
             except json.JSONDecodeError:
-                return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_JSON.format(field="Additional Parameters")
+                return phantom.APP_ERROR, consts.ERROR_HOST_RECORD_INVALID_JSON.format(
+                    field="Additional Parameters"
+                )
         else:
             self._additional_params = {}
 
@@ -159,7 +171,11 @@ class CreateHostRecordAction(BaseAction):
 
         :return: Dictionary containing the payload
         """
-        payload = {"name": self._param["name"], "ipv4addrs": self._ipv4_list, "ipv6addrs": self._ipv6_list}
+        payload = {
+            "name": self._param["name"],
+            "ipv4addrs": self._ipv4_list,
+            "ipv6addrs": self._ipv6_list,
+        }
 
         # Add optional parameters
         if self._aliases:
@@ -223,7 +239,8 @@ class CreateHostRecordAction(BaseAction):
         summary["total_objects_successful"] = 1
 
         return self._action_result.set_status(
-            phantom.APP_SUCCESS, consts.CREATE_HOST_RECORD_SUCCESS_MESSAGE.format(reference_id=response.get("_ref", ""))
+            phantom.APP_SUCCESS,
+            consts.CREATE_HOST_RECORD_SUCCESS_MESSAGE.format(reference_id=response.get("_ref", "")),
         )
 
     def execute(self):

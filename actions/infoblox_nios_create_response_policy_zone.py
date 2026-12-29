@@ -56,7 +56,9 @@ class CreateResponsePolicyZoneAction(BaseAction):
                 return (
                     phantom.APP_ERROR,
                     None,
-                    consts.ERROR_INVALID_ENUM_PARAM.format(key="rpz_policy", valid_values=", ".join(consts.RPZ_POLICY_VALUES)),
+                    consts.ERROR_INVALID_ENUM_PARAM.format(
+                        key="rpz_policy", valid_values=", ".join(consts.RPZ_POLICY_VALUES)
+                    ),
                 )
             payload["rpz_policy"] = rpz_policy
 
@@ -67,7 +69,9 @@ class CreateResponsePolicyZoneAction(BaseAction):
                 return (
                     phantom.APP_ERROR,
                     None,
-                    consts.ERROR_INVALID_ENUM_PARAM.format(key="rpz_severity", valid_values=", ".join(consts.RPZ_SEVERITY_VALUES)),
+                    consts.ERROR_INVALID_ENUM_PARAM.format(
+                        key="rpz_severity", valid_values=", ".join(consts.RPZ_SEVERITY_VALUES)
+                    ),
                 )
             payload["rpz_severity"] = rpz_severity
 
@@ -78,7 +82,9 @@ class CreateResponsePolicyZoneAction(BaseAction):
                 return (
                     phantom.APP_ERROR,
                     None,
-                    consts.ERROR_INVALID_ENUM_PARAM.format(key="rpz_type", valid_values=", ".join(consts.RPZ_TYPE_VALUES)),
+                    consts.ERROR_INVALID_ENUM_PARAM.format(
+                        key="rpz_type", valid_values=", ".join(consts.RPZ_TYPE_VALUES)
+                    ),
                 )
             payload["rpz_type"] = rpz_type
 
@@ -95,7 +101,11 @@ class CreateResponsePolicyZoneAction(BaseAction):
                 fireeye_mapping = json.loads(self._param.get("fireeye_rule_mapping"))
                 payload["fireeye_rule_mapping"] = fireeye_mapping
             except json.JSONDecodeError:
-                return phantom.APP_ERROR, None, consts.CREATE_RPZ_INVALID_JSON_ERROR.format(field="fireeye_rule_mapping")
+                return (
+                    phantom.APP_ERROR,
+                    None,
+                    consts.CREATE_RPZ_INVALID_JSON_ERROR.format(field="fireeye_rule_mapping"),
+                )
 
         # Handle additional parameters provided as JSON
         if self._param.get("additional_parameters"):
@@ -104,9 +114,15 @@ class CreateResponsePolicyZoneAction(BaseAction):
                 # Merge additional parameters with the payload
                 payload.update(additional_params)
             except json.JSONDecodeError:
-                return phantom.APP_ERROR, None, consts.CREATE_RPZ_INVALID_JSON_ERROR.format(field="additional_parameters")
+                return (
+                    phantom.APP_ERROR,
+                    None,
+                    consts.CREATE_RPZ_INVALID_JSON_ERROR.format(field="additional_parameters"),
+                )
 
-        if not any(payload.get(field) for field in ("grid_primary", "grid_secondaries", "ns_group")):
+        if not any(
+            payload.get(field) for field in ("grid_primary", "grid_secondaries", "ns_group")
+        ):
             return phantom.APP_ERROR, None, "A serving DNS member assignment is required"
 
         return phantom.APP_SUCCESS, payload, None
@@ -121,7 +137,13 @@ class CreateResponsePolicyZoneAction(BaseAction):
         params = {"_return_fields": consts.RPZ_RETURN_FIELDS}
 
         # Make POST API call
-        return self._connector.utils.make_rest_call(consts.CREATE_RPZ_ENDPOINT, self._action_result, method="post", data=payload, params=params)
+        return self._connector.utils.make_rest_call(
+            consts.CREATE_RPZ_ENDPOINT,
+            self._action_result,
+            method="post",
+            data=payload,
+            params=params,
+        )
 
     def __handle_response(self, response):
         """Handle the API response for create operation.
@@ -129,8 +151,12 @@ class CreateResponsePolicyZoneAction(BaseAction):
         :param response: The API response
         :return: status (success/failure)
         """
-        if not any(response.get(field) for field in ("grid_primary", "grid_secondaries", "ns_group")):
-            return self._action_result.set_status(phantom.APP_ERROR, "Created zone has no serving DNS member")
+        if not any(
+            response.get(field) for field in ("grid_primary", "grid_secondaries", "ns_group")
+        ):
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Created zone has no serving DNS member"
+            )
 
         # Add the response data to the action result
         self._action_result.add_data(response)
@@ -143,7 +169,9 @@ class CreateResponsePolicyZoneAction(BaseAction):
         summary["total_objects"] = 1
         summary["total_objects_successful"] = 1
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.CREATE_RPZ_SUCCESS_MESSAGE.format(reference_id=reference_id))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.CREATE_RPZ_SUCCESS_MESSAGE.format(reference_id=reference_id)
+        )
 
     def execute(self):
         """Execute the create response policy zone action.

@@ -26,7 +26,9 @@ class DeleteResponsePolicyZoneAction(BaseAction):
         """Log the start of the action execution."""
         self._connector.save_progress(consts.DELETE_RPZ_START_MESSAGE)
         reference_id = self._param.get("reference_id", "")
-        self._connector.save_progress(consts.DELETE_RPZ_PROGRESS_MESSAGE.format(reference_id=reference_id))
+        self._connector.save_progress(
+            consts.DELETE_RPZ_PROGRESS_MESSAGE.format(reference_id=reference_id)
+        )
 
     def __make_api_call(self):
         """Make the REST API call to delete response policy zone.
@@ -37,7 +39,9 @@ class DeleteResponsePolicyZoneAction(BaseAction):
 
         # Make DELETE API call
         return self._connector.utils.make_rest_call(
-            consts.DELETE_RPZ_ENDPOINT.format(reference_id=reference_id), self._action_result, method="delete"
+            consts.DELETE_RPZ_ENDPOINT.format(reference_id=reference_id),
+            self._action_result,
+            method="delete",
         )
 
     def __handle_response(self, response):
@@ -53,7 +57,9 @@ class DeleteResponsePolicyZoneAction(BaseAction):
         summary["total_objects"] = 1
         summary["total_objects_successful"] = 1
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.DELETE_RPZ_SUCCESS_MESSAGE.format(reference_id=response))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.DELETE_RPZ_SUCCESS_MESSAGE.format(reference_id=response)
+        )
 
     def execute(self):
         """Execute the delete response policy zone action.

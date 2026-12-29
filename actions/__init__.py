@@ -55,11 +55,17 @@ class BaseAction:
                     break
                 decoded = next_value
 
-            if decoded in {"", ".", ".."} or any(char in decoded for char in "/\\?#%") or any(ord(char) < 32 for char in decoded):
+            if (
+                decoded in {"", ".", ".."}
+                or any(char in decoded for char in "/\\?#%")
+                or any(ord(char) < 32 for char in decoded)
+            ):
                 return False
             decoded_segments.append(decoded)
 
         prefix_matches = (
-            decoded_segments[0].startswith(expected_prefix) if expected_prefix.endswith(":") else decoded_segments[0] == expected_prefix
+            decoded_segments[0].startswith(expected_prefix)
+            if expected_prefix.endswith(":")
+            else decoded_segments[0] == expected_prefix
         )
         return prefix_matches

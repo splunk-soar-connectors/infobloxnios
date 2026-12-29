@@ -48,29 +48,39 @@ class IpLookupAction(BaseAction):
 
         if groups_specified == 0:
             return self._action_result.set_status(
-                phantom.APP_ERROR, "At least one parameter group must be specified: ip_address, network, or from_ip/to_ip range"
+                phantom.APP_ERROR,
+                "At least one parameter group must be specified: ip_address, network, or from_ip/to_ip range",
             )
 
         if groups_specified > 1:
             return self._action_result.set_status(
-                phantom.APP_ERROR, "Only one parameter group can be specified at a time: ip_address, network, or from_ip/to_ip range"
+                phantom.APP_ERROR,
+                "Only one parameter group can be specified at a time: ip_address, network, or from_ip/to_ip range",
             )
 
         # Validate IP range parameters - both must be provided together
         if (from_ip and not to_ip) or (to_ip and not from_ip):
-            return self._action_result.set_status(phantom.APP_ERROR, "Both from_ip and to_ip must be provided together for IP range queries")
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                "Both from_ip and to_ip must be provided together for IP range queries",
+            )
 
         # Validate IP address format
         if ip_address:
             if not self._connector.validator.validate_ip_address(ip_address):
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid IP address format: {ip_address}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Invalid IP address format: {ip_address}"
+                )
 
         # Validate network format
         if network:
             try:
                 ipaddress.ip_network(network, strict=False)
             except ValueError:
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid network format: {network}. Expected format: 192.168.1.0/24")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Invalid network format: {network}. Expected format: 192.168.1.0/24",
+                )
 
         # Validate IP range format
         if from_ip and to_ip:
@@ -81,23 +91,28 @@ class IpLookupAction(BaseAction):
                 # Check that both IPs are the same version (both IPv4 or both IPv6)
                 if from_ip_obj.version != to_ip_obj.version:
                     return self._action_result.set_status(
-                        phantom.APP_ERROR, f"from_ip and to_ip must be the same IP version (both IPv4 or both IPv6)"
+                        phantom.APP_ERROR,
+                        f"from_ip and to_ip must be the same IP version (both IPv4 or both IPv6)",
                     )
 
                 # Check that from_ip is less than or equal to to_ip
                 if from_ip_obj > to_ip_obj:
                     return self._action_result.set_status(
-                        phantom.APP_ERROR, f"from_ip ({from_ip}) must be less than or equal to to_ip ({to_ip})"
+                        phantom.APP_ERROR,
+                        f"from_ip ({from_ip}) must be less than or equal to to_ip ({to_ip})",
                     )
 
             except ValueError as e:
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid IP address in range: {e!s}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Invalid IP address in range: {e!s}"
+                )
 
         # Validate status parameter
         status = self._param.get("status")
         if status and status not in consts.IP_LOOKUP_STATUS_VALUES:
             return self._action_result.set_status(
-                phantom.APP_ERROR, f"Invalid status value. Must be one of: {', '.join(consts.IP_LOOKUP_STATUS_VALUES)}"
+                phantom.APP_ERROR,
+                f"Invalid status value. Must be one of: {', '.join(consts.IP_LOOKUP_STATUS_VALUES)}",
             )
 
         # Validate limit parameter using common validator
@@ -223,7 +238,9 @@ class IpLookupAction(BaseAction):
         # Get limit parameter (validation already done in _validate_params)
         limit = self._param.get("limit")
 
-        self._connector.debug_print(f"Making paginated API call to {endpoint} with params: {params}, limit: {limit}")
+        self._connector.debug_print(
+            f"Making paginated API call to {endpoint} with params: {params}, limit: {limit}"
+        )
 
         # Use paginated REST call from utils to fetch all results
         ret_val, results = self._connector.utils.make_paginated_rest_call(
@@ -256,7 +273,11 @@ class IpLookupAction(BaseAction):
             list_fields = ["types", "names", "usage", "conflict_types"]
             for field in list_fields:
                 if field in processed_result and isinstance(processed_result[field], list):
-                    processed_result[field] = ", ".join(str(item) for item in processed_result[field]) if processed_result[field] else ""
+                    processed_result[field] = (
+                        ", ".join(str(item) for item in processed_result[field])
+                        if processed_result[field]
+                        else ""
+                    )
 
             # Handle MAC Address/DUID consolidation - combine mac_address and duid into a single field
             # For IPv4: use mac_address, for IPv6: use duid
@@ -296,7 +317,10 @@ class IpLookupAction(BaseAction):
             int: phantom.APP_SUCCESS on successful processing, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, list):
-            return self._action_result.set_status(phantom.APP_ERROR, f"Unexpected response format. Expected list, got {type(response)}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                f"Unexpected response format. Expected list, got {type(response)}",
+            )
 
         total_count = len(response)
         self._connector.debug_print(f"Processing {total_count} IP address records")
@@ -332,7 +356,10 @@ class IpLookupAction(BaseAction):
         if extended_attributes:
             applied_filters.append(f"Extended Attributes: {extended_attributes}")
 
-        summary = {"total_ip_records": total_count, "filters_applied": "; ".join(applied_filters) if applied_filters else "None"}
+        summary = {
+            "total_ip_records": total_count,
+            "filters_applied": "; ".join(applied_filters) if applied_filters else "None",
+        }
 
         self._action_result.update_summary(summary)
         message = consts.IP_LOOKUP_SUCCESS_MESSAGE.format(total_count)

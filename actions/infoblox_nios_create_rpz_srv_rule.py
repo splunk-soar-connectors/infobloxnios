@@ -54,7 +54,10 @@ class CreateRpzSrvRuleAction(BaseAction):
                 return ret_val
 
             if validated_value > max_value:
-                return self._action_result.set_status(phantom.APP_ERROR, f"{param_name.capitalize()} parameter must be in range 0-{max_value}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"{param_name.capitalize()} parameter must be in range 0-{max_value}",
+                )
 
         return phantom.APP_SUCCESS
 
@@ -78,7 +81,9 @@ class CreateRpzSrvRuleAction(BaseAction):
             try:
                 self._parsed_additional_params = json.loads(additional_parameters)
             except json.JSONDecodeError as e:
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid JSON format for additional_parameters: {e!s}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Invalid JSON format for additional_parameters: {e!s}"
+                )
         else:
             self._parsed_additional_params = {}
 
@@ -150,7 +155,9 @@ class CreateRpzSrvRuleAction(BaseAction):
         # Set headers for POST request
         headers = {"Content-Type": "application/json"}
 
-        self._connector.debug_print(f"Creating RPZ SRV rule with payload: {json.dumps(payload, indent=2)}")
+        self._connector.debug_print(
+            f"Creating RPZ SRV rule with payload: {json.dumps(payload, indent=2)}"
+        )
 
         # Make the POST API call
         return self._connector.utils.make_rest_call(
@@ -175,7 +182,9 @@ class CreateRpzSrvRuleAction(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         self._connector.debug_print("Processing RPZ SRV rule creation response")
 
@@ -213,7 +222,9 @@ class CreateRpzSrvRuleAction(BaseAction):
         self._action_result.update_summary(summary)
 
         # Generate success message using the common format
-        success_message = consts.COMMON_SUCCESS_MESSAGE.format(action_verb="created", count=1, object_type="RPZ SRV rule")
+        success_message = consts.COMMON_SUCCESS_MESSAGE.format(
+            action_verb="created", count=1, object_type="RPZ SRV rule"
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
 

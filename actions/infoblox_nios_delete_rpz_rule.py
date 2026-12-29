@@ -34,7 +34,9 @@ class DeleteRPZRuleAction(BaseAction):
         :return: tuple: (status, response) - Status code and API response
         """
         # Make the DELETE request to remove the RPZ rule
-        return self._connector.utils.make_rest_call(f"/{reference_id}", self._action_result, method="delete")
+        return self._connector.utils.make_rest_call(
+            f"/{reference_id}", self._action_result, method="delete"
+        )
 
     def __handle_response(self, response):
         """Handle the API response for delete RPZ rule.
@@ -51,7 +53,10 @@ class DeleteRPZRuleAction(BaseAction):
         summary["total_objects"] = 1
         summary["total_objects_successful"] = 1
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.DELETE_RPZ_RULE_SUCCESS_MESSAGE.format(reference_id=self._ref))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS,
+            consts.DELETE_RPZ_RULE_SUCCESS_MESSAGE.format(reference_id=self._ref),
+        )
 
     def execute(self):
         """Execute the delete RPZ rule action.

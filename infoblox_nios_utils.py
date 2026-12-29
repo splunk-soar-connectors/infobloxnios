@@ -182,7 +182,9 @@ class InfobloxNIOSUtils:
             return self._process_json_response(response, action_result)
 
         # Special handling for plain/text responses that might contain JSON
-        elif "text/plain" in content_type and response.text and response.text.strip().startswith("{"):
+        elif (
+            "text/plain" in content_type and response.text and response.text.strip().startswith("{")
+        ):
             try:
                 return self._process_json_response(response, action_result)
             except Exception as e:
@@ -227,7 +229,9 @@ class InfobloxNIOSUtils:
             self._connector.debug_print(f"Error formatting RPZ CNAME name: {e!s}")
             return False, None
 
-    def prepare_rpz_cname_canonical_value(self, rule_type, name, substitute_name=None, object_type=None, reference_id=None):
+    def prepare_rpz_cname_canonical_value(
+        self, rule_type, name, substitute_name=None, object_type=None, reference_id=None
+    ):
         """Determine canonical value based on rule type and object type.
 
         This method supports both create and update actions:
@@ -279,13 +283,24 @@ class InfobloxNIOSUtils:
             if object_type == consts.OBJECT_TYPE_DOMAIN:
                 return substitute_name
             else:
-                self._connector.debug_print("Cannot create/update substitute rule for IP or Client IP address objects")
+                self._connector.debug_print(
+                    "Cannot create/update substitute rule for IP or Client IP address objects"
+                )
                 return None
 
         # Default to block no data if for some reason we get here
         return consts.CANONICAL_BLOCK_NO_DATA
 
-    def make_rest_call(self, endpoint, action_result, params=None, data=None, headers=None, method="get", timeout=None):
+    def make_rest_call(
+        self,
+        endpoint,
+        action_result,
+        params=None,
+        data=None,
+        headers=None,
+        method="get",
+        timeout=None,
+    ):
         """Make the REST call to the app.
 
         :param endpoint: REST endpoint
@@ -319,32 +334,58 @@ class InfobloxNIOSUtils:
             # Check method
             method = method.lower()
             if method not in ["get", "post", "put", "patch", "delete"]:
-                return RetVal(action_result.set_status(phantom.APP_ERROR, consts.ERROR_API_UNSUPPORTED_METHOD.format(method=method)), None)
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR, consts.ERROR_API_UNSUPPORTED_METHOD.format(method=method)
+                    ),
+                    None,
+                )
 
             request_func = getattr(requests, method)
             self._connector.debug_print(f"Making REST call to URL: {url}")
 
-            response = request_func(url, auth=auth, json=data, params=params, headers=headers, verify=self._connector._verify, timeout=timeout)
+            response = request_func(
+                url,
+                auth=auth,
+                json=data,
+                params=params,
+                headers=headers,
+                verify=self._connector._verify,
+                timeout=timeout,
+            )
 
         except Exception as e:
             error_message = self.get_error_message_from_exception(e)
             self._connector.debug_print(f"{consts.EXCEPTION_OCCURRED}: {error_message}")
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error connecting to server. {error_message}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error connecting to server. {error_message}"
+                ),
+                None,
+            )
 
         result = self._process_response(response, action_result)
         if phantom.is_fail(result[0]):
             return result
 
-        is_rpz_mutation = method != "get" and (endpoint.startswith("/zone_rp") or endpoint.startswith("/record:rpz:"))
+        is_rpz_mutation = method != "get" and (
+            endpoint.startswith("/zone_rp") or endpoint.startswith("/record:rpz:")
+        )
         if not is_rpz_mutation:
             return result
 
         if endpoint == consts.CREATE_RPZ_ENDPOINT and method == "post":
             response_data = result[1]
             if not isinstance(response_data, dict) or not any(
-                response_data.get(field) for field in ("grid_primary", "grid_secondaries", "ns_group")
+                response_data.get(field)
+                for field in ("grid_primary", "grid_secondaries", "ns_group")
             ):
-                return RetVal(action_result.set_status(phantom.APP_ERROR, "Created zone has no serving DNS member"), None)
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR, "Created zone has no serving DNS member"
+                    ),
+                    None,
+                )
 
         restart_status = self._restart_dns_services(action_result)
         if phantom.is_fail(restart_status):
@@ -354,16 +395,22 @@ class InfobloxNIOSUtils:
 
     def _restart_dns_services(self, action_result):
         """Publish pending RPZ mutations to the DNS service."""
-        status, grids = self.make_rest_call("/grid", action_result, params={"_return_fields": "_ref"})
+        status, grids = self.make_rest_call(
+            "/grid", action_result, params={"_return_fields": "_ref"}
+        )
         if phantom.is_fail(status):
             return action_result.get_status()
 
         if not isinstance(grids, list) or len(grids) != 1 or not isinstance(grids[0], dict):
-            return action_result.set_status(phantom.APP_ERROR, "Unable to identify a unique Infoblox grid for DNS restart")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Unable to identify a unique Infoblox grid for DNS restart"
+            )
 
         grid_reference = grids[0].get("_ref")
         if not isinstance(grid_reference, str) or not grid_reference.startswith("grid/"):
-            return action_result.set_status(phantom.APP_ERROR, "Infoblox grid response did not include a valid reference")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Infoblox grid response did not include a valid reference"
+            )
 
         status, _ = self.make_rest_call(
             f"/{grid_reference}",
@@ -378,7 +425,16 @@ class InfobloxNIOSUtils:
         return phantom.APP_SUCCESS
 
     def make_paginated_rest_call(
-        self, endpoint, action_result, params=None, data=None, headers=None, method="get", timeout=None, limit=None, page_size=None
+        self,
+        endpoint,
+        action_result,
+        params=None,
+        data=None,
+        headers=None,
+        method="get",
+        timeout=None,
+        limit=None,
+        page_size=None,
     ):
         """Make paginated REST calls to fetch all results from the API.
 
@@ -464,12 +520,16 @@ class InfobloxNIOSUtils:
                 # Response is in object format with result array and pagination info
                 page_results = response.get("result", [])
                 next_page_id = response.get("next_page_id")
-                self._connector.debug_print(f"Received {len(page_results)} results, next_page_id: {next_page_id}")
+                self._connector.debug_print(
+                    f"Received {len(page_results)} results, next_page_id: {next_page_id}"
+                )
             else:
                 # Response is in array format (fallback for non-paginated responses)
                 page_results = response if isinstance(response, list) else [response]
                 next_page_id = None
-                self._connector.debug_print(f"Received non-object response with {len(page_results)} results")
+                self._connector.debug_print(
+                    f"Received non-object response with {len(page_results)} results"
+                )
 
             if next_page_id and not page_results:
                 return RetVal(
@@ -504,7 +564,9 @@ class InfobloxNIOSUtils:
 
         # Trim results to exact limit and return
         final_results = all_results[:limit]
-        self._connector.debug_print(f"Pagination complete: returning {len(final_results)} total results")
+        self._connector.debug_print(
+            f"Pagination complete: returning {len(final_results)} total results"
+        )
 
         return RetVal(phantom.APP_SUCCESS, final_results)
 
@@ -512,7 +574,9 @@ class InfobloxNIOSUtils:
 class Validator:
     """This class contains validation utility methods."""
 
-    def validate_integer(self, action_result, parameter, key, allow_zero=False, allow_negative=False):
+    def validate_integer(
+        self, action_result, parameter, key, allow_zero=False, allow_negative=False
+    ):
         """
         Validate if a given parameter is an integer.
 
@@ -549,13 +613,19 @@ class Validator:
 
             if not allow_zero and parameter == 0:
                 return (
-                    action_result.set_status(phantom.APP_ERROR, f"Please provide a non-zero integer value in the '{key}' parameter"),
+                    action_result.set_status(
+                        phantom.APP_ERROR,
+                        f"Please provide a non-zero integer value in the '{key}' parameter",
+                    ),
                     None,
                 )
 
             if not allow_negative and parameter < 0:
                 return (
-                    action_result.set_status(phantom.APP_ERROR, f"Please provide a non-negative integer value in the '{key}' parameter"),
+                    action_result.set_status(
+                        phantom.APP_ERROR,
+                        f"Please provide a non-negative integer value in the '{key}' parameter",
+                    ),
                     None,
                 )
 
@@ -627,13 +697,17 @@ class Validator:
             parameter = json.loads(parameter)
         except Exception:
             return (
-                action_result.set_status(phantom.APP_ERROR, f"Please provide a valid JSON list in the '{key}' parameter"),
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Please provide a valid JSON list in the '{key}' parameter"
+                ),
                 None,
             )
 
         if not isinstance(parameter, list):
             return (
-                action_result.set_status(phantom.APP_ERROR, f"Please provide a valid JSON list in the '{key}' parameter"),
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Please provide a valid JSON list in the '{key}' parameter"
+                ),
                 None,
             )
 

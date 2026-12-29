@@ -81,7 +81,9 @@ class GetResponsePolicyZoneAction(BaseAction):
         :return: status (success/failure)
         """
         if not isinstance(response, list):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON array")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON array"
+            )
 
         # Add each zone to the action result
         for zone in response:
@@ -91,7 +93,9 @@ class GetResponsePolicyZoneAction(BaseAction):
         summary = self._action_result.update_summary({})
         summary["total_zones_found"] = len(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.GET_RPZ_SUCCESS_MESSAGE.format(count=len(response)))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.GET_RPZ_SUCCESS_MESSAGE.format(count=len(response))
+        )
 
     def execute(self):
         """Execute the get response policy zone action.
@@ -118,7 +122,11 @@ class GetResponsePolicyZoneAction(BaseAction):
         # Step 4: Use make_paginated_rest_call to fetch response policy zones with pagination
         max_results = self._param.get("max_results", consts.DEFAULT_MAX_RESULTS)
         ret_val, response = self._connector.utils.make_paginated_rest_call(
-            endpoint=consts.RPZ_ENDPOINT, action_result=self._action_result, params=params, method="get", limit=max_results
+            endpoint=consts.RPZ_ENDPOINT,
+            action_result=self._action_result,
+            params=params,
+            method="get",
+            limit=max_results,
         )
 
         if phantom.is_fail(ret_val):

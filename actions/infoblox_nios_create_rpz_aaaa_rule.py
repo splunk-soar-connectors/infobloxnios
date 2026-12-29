@@ -42,7 +42,9 @@ class CreateRpzAAAARuleAction(BaseAction):
                 json.loads(additional_params_str)
             except Exception as e:
                 error_msg = self._connector.utils.get_error_message_from_exception(e)
-                return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -116,7 +118,9 @@ class CreateRpzAAAARuleAction(BaseAction):
         self._connector.debug_print(f"Request data: {data}")
 
         # Make the API call
-        return self._connector.utils.make_rest_call(endpoint, self._action_result, data=data, method="post", timeout=30)
+        return self._connector.utils.make_rest_call(
+            endpoint, self._action_result, data=data, method="post", timeout=30
+        )
 
     def __handle_response(self, response):
         """Handle the API response for create RPZ AAAA rule.
@@ -175,7 +179,9 @@ class CreateRpzAAAARuleAction(BaseAction):
                 elif response.get("Error", {}).get("text"):
                     error_msg = response.get("Error", {}).get("text")
 
-            return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_CREATE_RPZ_AAAA_RULE}: {error_msg}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"{consts.ERROR_CREATE_RPZ_AAAA_RULE}: {error_msg}"
+            )
 
         # Step 4: Handle the response
         return self.__handle_response(response)

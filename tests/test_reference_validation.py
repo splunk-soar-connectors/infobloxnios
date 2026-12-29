@@ -23,7 +23,9 @@ ACTIONS_INIT = Path(__file__).resolve().parents[1] / "actions" / "__init__.py"
 def _load_base_action():
     source = ACTIONS_INIT.read_text()
     tree = ast.parse(source)
-    class_node = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "BaseAction")
+    class_node = next(
+        node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "BaseAction"
+    )
     module = ast.fix_missing_locations(ast.Module(body=[class_node], type_ignores=[]))
     namespace = {"ActionResult": object, "unquote": unquote}
     exec(compile(module, str(ACTIONS_INIT), "exec"), namespace)
@@ -49,7 +51,9 @@ class ReferenceValidationTests(unittest.TestCase):
 
         for payload in payloads:
             with self.subTest(payload=payload):
-                self.assertFalse(validate(payload, "record:rpz:" if payload.startswith("record:") else "zone_rp"))
+                self.assertFalse(
+                    validate(payload, "record:rpz:" if payload.startswith("record:") else "zone_rp")
+                )
 
 
 if __name__ == "__main__":

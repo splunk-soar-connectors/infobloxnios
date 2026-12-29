@@ -46,11 +46,15 @@ class UpdateRpzCnameRuleAction(BaseAction):
 
         # Validate reference_id is provided and correctly formatted
         if not reference_id or not reference_id.startswith("record:rpz:cname"):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_REFERENCE_ID)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_INVALID_REFERENCE_ID
+            )
 
         # If rule type is Substitute, substitute_name is required
         if rule_type == "Substitute (domain name)" and not self._param.get("substitute_name"):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_SUBSTITUTE_NAME)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_SUBSTITUTE_NAME
+            )
 
         # Determine object type from reference_id
         object_type = None
@@ -74,7 +78,9 @@ class UpdateRpzCnameRuleAction(BaseAction):
                 json.loads(additional_params_str)
             except Exception as e:
                 error_msg = self._connector.utils.get_error_message_from_exception(e)
-                return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -90,12 +96,17 @@ class UpdateRpzCnameRuleAction(BaseAction):
 
         # Use the shared utility method
         canonical_value = self._connector.utils.prepare_rpz_cname_canonical_value(
-            rule_type=rule_type, name=name, substitute_name=substitute_name, reference_id=reference_id
+            rule_type=rule_type,
+            name=name,
+            substitute_name=substitute_name,
+            reference_id=reference_id,
         )
 
         # If canonical value is None, it means there was an error
         if canonical_value is None and rule_type == "Substitute (domain name)":
-            self.save_progress("Cannot update to substitute rule for IP or Client IP address objects")
+            self.save_progress(
+                "Cannot update to substitute rule for IP or Client IP address objects"
+            )
 
         return canonical_value
 
@@ -182,7 +193,9 @@ class UpdateRpzCnameRuleAction(BaseAction):
         self._connector.debug_print(f"Request data: {data}")
 
         # Make the API call
-        return self._connector.utils.make_rest_call(endpoint, self._action_result, data=data, method="put", timeout=30)
+        return self._connector.utils.make_rest_call(
+            endpoint, self._action_result, data=data, method="put", timeout=30
+        )
 
     def __handle_response(self, response):
         """Handle the API response for update RPZ CNAME rule.
@@ -241,7 +254,9 @@ class UpdateRpzCnameRuleAction(BaseAction):
                 elif response.get("Error", {}).get("text"):
                     error_msg = response.get("Error", {}).get("text")
 
-            return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_UPDATE_RPZ_CNAME_RULE}: {error_msg}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"{consts.ERROR_UPDATE_RPZ_CNAME_RULE}: {error_msg}"
+            )
 
         # Step 4: Handle the response
         return self.__handle_response(response)

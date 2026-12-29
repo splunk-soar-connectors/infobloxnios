@@ -55,13 +55,17 @@ class ListHostInfoAction(BaseAction):
         ipv4_address = self._param.get("ipv4_address")
         if ipv4_address:
             if not self._connector.validator.validate_ip_address(ipv4_address):
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid IP address format: {ipv4_address}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Invalid IP address format: {ipv4_address}"
+                )
 
         # Validate IPv6 address parameter if provided
         ipv6_address = self._param.get("ipv6_address")
         if ipv6_address:
             if not self._connector.validator.validate_ip_address(ipv6_address):
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid IP address format: {ipv6_address}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Invalid IP address format: {ipv6_address}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -125,7 +129,9 @@ class ListHostInfoAction(BaseAction):
         endpoint = consts.LIST_HOST_INFO_ENDPOINT
         self._connector.debug_print(f"Query parameters: {params}")
 
-        return self._connector.utils.make_paginated_rest_call(endpoint=endpoint, action_result=self._action_result, params=params, limit=limit)
+        return self._connector.utils.make_paginated_rest_call(
+            endpoint=endpoint, action_result=self._action_result, params=params, limit=limit
+        )
 
     def __handle_response(self, response):
         """
@@ -140,7 +146,9 @@ class ListHostInfoAction(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, list):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON array")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON array"
+            )
 
         self._connector.debug_print("Processing host records response")
         total_records = len(response)

@@ -43,7 +43,9 @@ class CreateRpzTXTRuleAction(BaseAction):
                 json.loads(additional_params_str)
             except Exception as e:
                 error_msg = self._connector.utils.get_error_message_from_exception(e)
-                return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"{consts.ERROR_JSON_PARSE}: {error_msg}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -59,13 +61,19 @@ class CreateRpzTXTRuleAction(BaseAction):
         name = self._param["name"]
 
         # Try to format name with RP zone if necessary
-        success, formatted_name = self._connector.utils.format_rpz_cname_name(name, self._param["rp_zone"])
+        success, formatted_name = self._connector.utils.format_rpz_cname_name(
+            name, self._param["rp_zone"]
+        )
         if not success:
             self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_NAME_FORMAT)
             return None, None
 
         # Prepare base data
-        data = {"rp_zone": self._param["rp_zone"], "name": formatted_name, "text": self._param["text"]}
+        data = {
+            "rp_zone": self._param["rp_zone"],
+            "name": formatted_name,
+            "text": self._param["text"],
+        }
 
         # Add comment if provided
         if self._param.get("comment"):
@@ -96,7 +104,9 @@ class CreateRpzTXTRuleAction(BaseAction):
         self._connector.debug_print(f"Request data: {data}")
 
         # Make the API call
-        return self._connector.utils.make_rest_call(endpoint, self._action_result, data=data, method="post", timeout=30)
+        return self._connector.utils.make_rest_call(
+            endpoint, self._action_result, data=data, method="post", timeout=30
+        )
 
     def __handle_response(self, response):
         """Handle the API response for create RPZ TXT rule.
@@ -155,7 +165,9 @@ class CreateRpzTXTRuleAction(BaseAction):
                 elif response.get("Error", {}).get("text"):
                     error_msg = response.get("Error", {}).get("text")
 
-            return self._action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_CREATE_RPZ_TXT_RULE}: {error_msg}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"{consts.ERROR_CREATE_RPZ_TXT_RULE}: {error_msg}"
+            )
 
         # Step 4: Handle the response
         return self.__handle_response(response)

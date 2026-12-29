@@ -67,7 +67,9 @@ class CreateRpzNaptrRuleAction(BaseAction):
             if phantom.is_fail(ret_val):
                 return ret_val
             if preference < 0 or preference > 65535:
-                return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_PREFERENCE_VALUE)
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_PREFERENCE_VALUE
+                )
 
         # Validate additional_parameters (must be valid JSON if provided)
         additional_parameters = self._param.get("additional_parameters", "").strip()
@@ -75,7 +77,9 @@ class CreateRpzNaptrRuleAction(BaseAction):
             try:
                 json.loads(additional_parameters)
             except json.JSONDecodeError as e:
-                return self._action_result.set_status(phantom.APP_ERROR, f"Invalid JSON format for additional_parameters: {e!s}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Invalid JSON format for additional_parameters: {e!s}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -126,7 +130,16 @@ class CreateRpzNaptrRuleAction(BaseAction):
                 additional_params = json.loads(additional_parameters)
                 # Merge additional parameters into the payload
                 # Supported fields: disable, extattrs, flags, regexp, services, ttl, use_ttl, view
-                supported_fields = ["disable", "extattrs", "flags", "regexp", "services", "ttl", "use_ttl", "view"]
+                supported_fields = [
+                    "disable",
+                    "extattrs",
+                    "flags",
+                    "regexp",
+                    "services",
+                    "ttl",
+                    "use_ttl",
+                    "view",
+                ]
                 for field in supported_fields:
                     if field in additional_params:
                         payload[field] = additional_params[field]
@@ -152,7 +165,9 @@ class CreateRpzNaptrRuleAction(BaseAction):
         # Set headers for POST request
         headers = {"Content-Type": "application/json"}
 
-        self._connector.debug_print(f"Creating RPZ NAPTR rule with payload: {json.dumps(payload, indent=2)}")
+        self._connector.debug_print(
+            f"Creating RPZ NAPTR rule with payload: {json.dumps(payload, indent=2)}"
+        )
 
         # Make the POST API call
         return self._connector.utils.make_rest_call(
@@ -177,7 +192,9 @@ class CreateRpzNaptrRuleAction(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         self._connector.debug_print("Processing RPZ NAPTR rule creation response")
 
@@ -212,7 +229,9 @@ class CreateRpzNaptrRuleAction(BaseAction):
         self._action_result.update_summary(summary)
 
         # Generate success message using the common format
-        success_message = consts.COMMON_SUCCESS_MESSAGE.format(action_verb="created", count=1, object_type="RPZ NAPTR rule")
+        success_message = consts.COMMON_SUCCESS_MESSAGE.format(
+            action_verb="created", count=1, object_type="RPZ NAPTR rule"
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
 

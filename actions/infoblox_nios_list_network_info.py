@@ -60,7 +60,8 @@ class ListNetworkInfoAction(BaseAction):
                 ipaddress.ip_network(network, strict=False)
             except ValueError as e:
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, f"Invalid network format: {e!s}. Network must be in CIDR notation (e.g., '192.168.1.0/24')"
+                    phantom.APP_ERROR,
+                    f"Invalid network format: {e!s}. Network must be in CIDR notation (e.g., '192.168.1.0/24')",
                 )
 
         return phantom.APP_SUCCESS
@@ -82,7 +83,10 @@ class ListNetworkInfoAction(BaseAction):
 
         # Make the paginated API call
         return self._connector.utils.make_paginated_rest_call(
-            endpoint=consts.LIST_NETWORK_INFO_ENDPOINT, action_result=self._action_result, params=params, limit=limit
+            endpoint=consts.LIST_NETWORK_INFO_ENDPOINT,
+            action_result=self._action_result,
+            params=params,
+            limit=limit,
         )
 
     def __build_query_params(self):
@@ -126,7 +130,9 @@ class ListNetworkInfoAction(BaseAction):
         """
         # Validate response structure
         if not isinstance(response, list):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON array")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON array"
+            )
 
         self._connector.debug_print("Processing network records response")
         total_records = len(response)
