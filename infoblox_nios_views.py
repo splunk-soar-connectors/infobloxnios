@@ -259,7 +259,7 @@ def display_search_rpz_rule(provides, all_app_runs, context):
                         elif len(value) == 1:
                             first_item = value[0]
                             if isinstance(first_item, dict):
-                                field_info["display_value"] = f"Array [1 object]"
+                                field_info["display_value"] = "Array [1 object]"
                             else:
                                 field_info["display_value"] = (
                                     f"Array [1]: {str(first_item)[:20]}{'...' if len(str(first_item)) > 20 else ''}"

@@ -16,7 +16,6 @@ import unittest
 from pathlib import Path
 from urllib.parse import unquote
 
-
 ACTIONS_INIT = Path(__file__).resolve().parents[1] / "actions" / "__init__.py"
 
 

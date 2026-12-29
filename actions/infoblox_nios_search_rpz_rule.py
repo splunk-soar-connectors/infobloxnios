@@ -18,7 +18,6 @@ import phantom.app as phantom
 import infoblox_nios_consts as consts
 from actions import BaseAction
 
-
 ALLOWED_OBJECT_TYPES = {
     "record:rpz:a",
     "record:rpz:a:ipaddress",

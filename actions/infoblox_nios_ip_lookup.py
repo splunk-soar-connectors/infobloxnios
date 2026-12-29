@@ -92,7 +92,7 @@ class IpLookupAction(BaseAction):
                 if from_ip_obj.version != to_ip_obj.version:
                     return self._action_result.set_status(
                         phantom.APP_ERROR,
-                        f"from_ip and to_ip must be the same IP version (both IPv4 or both IPv6)",
+                        "from_ip and to_ip must be the same IP version (both IPv4 or both IPv6)",
                     )
 
                 # Check that from_ip is less than or equal to to_ip
