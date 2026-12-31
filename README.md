@@ -4,7 +4,7 @@ Publisher: Infoblox <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: Infoblox <br>
 Product Name: Infoblox NIOS <br>
-Minimum Product Version: 6.4.1
+Minimum Product Version: 7.0.0
 
 This integration enables Splunk SOAR to retrieve IP metadata from Infoblox Grid Manager and manage DNS Firewall protections through RPZs. It allows security teams to define RPZ rules that block DNS resolution for malicious or unauthorized domains, or redirect users to a walled garden by modifying DNS responses
 

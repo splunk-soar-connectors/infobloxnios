@@ -12,14 +12,14 @@
     "product_vendor": "Infoblox",
     "product_name": "Infoblox NIOS",
     "product_version_regex": ".*",
-    "min_phantom_version": "6.4.1",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "logo": "logo_infoblox.svg",
     "logo_dark": "logo_infoblox_dark.svg",
     "latest_tested_versions": [
         "Infoblox v2.13.1 (9.0.x)"
     ],
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "configuration": {
         "url": {
             "required": true,
@@ -5611,9 +5611,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
