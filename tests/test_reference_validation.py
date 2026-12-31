@@ -35,8 +35,8 @@ class ReferenceValidationTests(unittest.TestCase):
     def test_accepts_expected_reference_shapes(self):
         validate = _load_base_action().is_valid_reference
 
-        self.assertTrue(validate("zone_rp/opaque-reference", "zone_rp"))
-        self.assertTrue(validate("record:rpz:a/opaque-reference", "record:rpz:"))
+        assert validate("zone_rp/opaque-reference", "zone_rp")
+        assert validate("record:rpz:a/opaque-reference", "record:rpz:")
 
     def test_rejects_encoded_separator_traversal(self):
         validate = _load_base_action().is_valid_reference
