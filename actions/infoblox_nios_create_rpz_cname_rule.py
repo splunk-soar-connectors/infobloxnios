@@ -42,7 +42,7 @@ class CreateRpzCnameRuleAction(BaseAction):
         # Get and validate rule_type parameter - required parameters use direct access
         rule_type = self._param["rule_type"]
         object_type = self._param["object_type"]
-        comment = self._param.get("comment", "")
+        _comment = self._param.get("comment", "")
         additional_params_str = self._param.get("additional_parameters", "{}")
 
         # If rule type is Substitute, substitute_name is required
