@@ -249,7 +249,7 @@ def display_search_rpz_rule(provides, all_app_runs, context):
                             field_info["display_value"] = f"Object ({len(value)} keys)"
                         try:
                             field_info["json_value"] = json.dumps(value)
-                        except:
+                        except BaseException:
                             field_info["json_value"] = str(value)
                     elif isinstance(value, list):
                         field_info["field_type"] = "array"
@@ -274,7 +274,7 @@ def display_search_rpz_rule(provides, all_app_runs, context):
                                 )
                         try:
                             field_info["json_value"] = json.dumps(value)
-                        except:
+                        except BaseException:
                             field_info["json_value"] = str(value)
                     else:
                         field_info["display_value"] = str(value)

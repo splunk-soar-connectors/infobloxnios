@@ -165,7 +165,7 @@ class UpdateRpzCnameRuleAction(BaseAction):
                 additional_params = json.loads(additional_params_str)
                 # Merge additional parameters into the data dict
                 data.update(additional_params)
-            except:
+            except BaseException:
                 pass  # Already validated in __validate_params
 
         return data
