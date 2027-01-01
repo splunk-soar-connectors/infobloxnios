@@ -1,4 +1,4 @@
-# File: infoblox_nios_ip_lookup.py
+# This source file is infoblox_nios_ip_lookup.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

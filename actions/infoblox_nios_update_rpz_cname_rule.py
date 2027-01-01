@@ -1,4 +1,4 @@
-# File: infoblox_nios_update_rpz_cname_rule.py
+# This source file is infoblox_nios_update_rpz_cname_rule.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

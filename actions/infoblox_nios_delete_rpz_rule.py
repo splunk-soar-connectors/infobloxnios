@@ -1,4 +1,4 @@
-# File: infoblox_nios_delete_rpz_rule.py
+# This source file is infoblox_nios_delete_rpz_rule.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

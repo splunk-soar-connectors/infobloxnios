@@ -1,4 +1,4 @@
-# File: infoblox_nios_create_host_record.py
+# This source file is infoblox_nios_create_host_record.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

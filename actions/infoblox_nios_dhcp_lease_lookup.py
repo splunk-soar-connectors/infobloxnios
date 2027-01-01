@@ -1,4 +1,4 @@
-# File: infoblox_nios_dhcp_lease_lookup.py
+# This source file is infoblox_nios_dhcp_lease_lookup.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

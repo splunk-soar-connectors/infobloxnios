@@ -1,4 +1,4 @@
-# File: infoblox_nios_list_network_info.py
+# This source file is infoblox_nios_list_network_info.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #
