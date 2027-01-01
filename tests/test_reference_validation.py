@@ -50,7 +50,7 @@ class ReferenceValidationTests(unittest.TestCase):
 
         for payload in payloads:
             with self.subTest(payload=payload):
-                self.assertFalse(
+                assert not (
                     validate(payload, "record:rpz:" if payload.startswith("record:") else "zone_rp")
                 )
 
